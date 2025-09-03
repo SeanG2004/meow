@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kinsay langga nimo?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Comic Neue', 'Montserrat', Arial, sans-serif;
+            background: radial-gradient(circle at 70% 20%, #ffe29f 0%, #ffaec9 60%, #d76d77 100%);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .moving-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .nyenye-emoji {
+            position: absolute;
+            font-size: 3em;
+            font-family: 'Comic Neue', 'Montserrat', Arial, sans-serif;
+            font-weight: bold;
+            opacity: 0.18;
+            user-select: none;
+            pointer-events: none;
+            animation: nyenyeWiggle 6s infinite linear;
+            text-shadow: 2px 2px 12px #ffaec9;
+        }
+        @keyframes nyenyeWiggle {
+            0% { transform: rotate(-10deg) scale(1);}
+            20% { transform: rotate(10deg) scale(1.1);}
+            40% { transform: rotate(-10deg) scale(1.2);}
+            60% { transform: rotate(10deg) scale(1);}
+            80% { transform: rotate(-10deg) scale(1.1);}
+            100% { transform: rotate(0deg) scale(1);}
+        }
+        .confetti {
+            position: fixed;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .confetti span {
+            position: absolute;
+            font-size: 2em;
+            animation: confetti-fall 3s linear infinite;
+        }
+        @keyframes confetti-fall {
+            0% { top: -10%; }
+            100% { top: 110%; }
+        }
+        .card {
+            background: #fff;
+            border-radius: 30px;
+            box-shadow: 0 12px 40px 0 rgba(215, 109, 119, 0.25);
+            padding: 50px 35px 40px 35px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            z-index: 3;
+            border: 4px dashed #ffaec9;
+            animation: cardBounce 1.2s;
+        }
+        @keyframes cardBounce {
+            0% { transform: scale(0.7) rotate(-8deg);}
+            60% { transform: scale(1.1) rotate(8deg);}
+            100% { transform: scale(1) rotate(0deg);}
+        }
+        h1 {
+            font-family: 'Comic Neue', 'Montserrat', Arial, sans-serif;
+            color: #d76d77;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 0 #ffe29f;
+            animation: funnyTitle 1.2s;
+        }
+        @keyframes funnyTitle {
+            0% { transform: scale(0.7) rotate(-8deg);}
+            60% { transform: scale(1.1) rotate(8deg);}
+            100% { transform: scale(1) rotate(0deg);}
+        }
+        .btn {
+            background: linear-gradient(90deg, #ffaec9 0%, #d76d77 100%);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            padding: 14px 32px;
+            margin: 10px 8px;
+            font-size: 1.15em;
+            font-family: 'Comic Neue', 'Montserrat', Arial, sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(215,109,119,0.12);
+            transition: background 0.2s, transform 0.3s, box-shadow 0.2s;
+            position: relative;
+        }
+        .btn:hover {
+            background: linear-gradient(90deg, #ffe29f 0%, #ffaec9 100%);
+            transform: scale(1.15) rotate(-6deg);
+            box-shadow: 0 8px 24px rgba(255,174,201,0.18);
+        }
+        .spin {
+            animation: spin 0.7s linear;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg);}
+            100% { transform: rotate(360deg);}
+        }
+        .jump {
+            animation: jump 0.5s;
+        }
+        @keyframes jump {
+            0% { transform: translateY(0);}
+            50% { transform: translateY(-40px);}
+            100% { transform: translateY(0);}
+        }
+        .shake {
+            animation: shake 0.5s;
+        }
+        @keyframes shake {
+            0% { transform: translateX(0);}
+            25% { transform: translateX(-10px);}
+            50% { transform: translateX(10px);}
+            75% { transform: translateX(-10px);}
+            100% { transform: translateX(0);}
+        }
+        .hide {
+            opacity: 0.3;
+        }
+        .shin-funny-1 {
+            animation: shinFunny1 0.5s;
+        }
+        @keyframes shinFunny1 {
+            0% { transform: scale(1) rotate(0deg); }
+            30% { transform: scale(1.3) rotate(-10deg); }
+            60% { transform: scale(0.8) rotate(10deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        .shin-funny-2 {
+            animation: shinFunny2 0.5s;
+        }
+        @keyframes shinFunny2 {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-30px) scale(1.2); }
+            50% { transform: translateX(30px) scale(0.8); }
+            75% { transform: translateX(-15px) scale(1.1); }
+            100% { transform: translateX(0) scale(1); }
+        }
+        .shin-funny-3 {
+            animation: shinFunny3 0.7s;
+        }
+        @keyframes shinFunny3 {
+            0% { transform: rotate(0deg) scale(1); }
+            20% { transform: rotate(15deg) scale(1.2); }
+            40% { transform: rotate(-15deg) scale(0.8); }
+            60% { transform: rotate(10deg) scale(1.1); }
+            80% { transform: rotate(-10deg) scale(0.9); }
+            100% { transform: rotate(0deg) scale(1); }
+        }
+        .dancing-emoji {
+            font-size: 2.5em;
+            position: absolute;
+            left: 50%;
+            top: 10%;
+            transform: translateX(-50%);
+            animation: dance 1.2s infinite;
+            pointer-events: none;
+            z-index: 10;
+        }
+        @keyframes dance {
+            0% { transform: translateX(-50%) rotate(0deg) scale(1); }
+            20% { transform: translateX(-50%) rotate(-10deg) scale(1.2); }
+            40% { transform: translateX(-50%) rotate(10deg) scale(1.1); }
+            60% { transform: translateX(-50%) rotate(-10deg) scale(1.2); }
+            80% { transform: translateX(-50%) rotate(10deg) scale(1); }
+            100% { transform: translateX(-50%) rotate(0deg) scale(1); }
+        }
+        #response {
+            font-family: 'Comic Neue', 'Montserrat', Arial, sans-serif;
+            font-size: 1.2em;
+            color: #d76d77;
+            margin-top: 18px;
+            min-height: 2em;
+            font-weight: bold;
+            text-shadow: 1px 1px 0 #ffe29f;
+            animation: funnyTitle 1.2s;
+        }
+        /* Funny effect for "wala" button */
+        .move-wala {
+            animation: moveWala 0.7s;
+        }
+        @keyframes moveWala {
+            0% { transform: translateX(0) scale(1);}
+            20% { transform: translateX(-40px) scale(1.2);}
+            40% { transform: translateX(40px) scale(0.8);}
+            60% { transform: translateX(-20px) scale(1.1);}
+            80% { transform: translateX(20px) scale(0.9);}
+            100% { transform: translateX(0) scale(1);}
+        }
+        /* Funny effect for "yepp" button */
+        .yepp-party {
+            animation: yeppParty 1s;
+        }
+        @keyframes yeppParty {
+            0% { transform: scale(1);}
+            20% { transform: scale(1.3) rotate(-10deg);}
+            40% { transform: scale(0.8) rotate(10deg);}
+            60% { transform: scale(1.2) rotate(-10deg);}
+            80% { transform: scale(1) rotate(0deg);}
+            100% { transform: scale(1);}
+        }
+        /* Funny Next button */
+        #nextBtn {
+            animation: nextBounce 1.2s infinite alternate;
+        }
+        @keyframes nextBounce {
+            0% { transform: scale(1);}
+            50% { transform: scale(1.15) rotate(-8deg);}
+            100% { transform: scale(1);}
+        }
+    </style>
+</head>
+<body>
+    <div class="moving-bg" id="nyenye-bg"></div>
+    <div class="confetti" id="confetti"></div>
+    <div class="card" id="card">
+        <span id="emoji" style="display:none;" class="dancing-emoji">🕺</span>
+        <h1 id="main-question">Kinsay langga nimo?</h1>
+        <div style="margin-bottom:10px;">
+            <span style="display:inline-block;background:#ffe29f;color:#d76d77;padding:7px 18px;border-radius:12px;font-family:'Comic Neue', 'Montserrat', Arial, sans-serif;font-size:1em;font-weight:bold;box-shadow:0 2px 8px #ffd700;">
+                Notice: you can press any button multiple times
+            </span>
+        </div>
+        <div id="choices" style="position:relative;">
+            <button class="btn" id="shinBtn" onclick="shinClicked()">Shin</button>
+            <button class="btn" id="yukiBtn" onclick="yukiClicked()">Yuki</button>
+            <button class="btn" id="kuroBtn" onclick="kuroClicked()">Kuro</button>
+            <button class="btn" id="chibiBtn" onclick="chibiClicked()">Chibi</button>
+            <button class="btn" id="junkookBtn" onclick="junkookClicked()">Junkook</button>
+            <div id="nextBtnWrapper" style="width:100%;text-align:center;margin-top:18px;">
+                <button class="btn" id="nextBtn" style="display:none;" onclick="showNextQuestion()">Next</button>
+            </div>
+        </div>
+        <div id="next-question" style="display:none;">
+            <button class="btn" id="yeppBtn" onclick="yeppClicked()">Yepp</button>
+            <button class="btn" id="walaBtn" onclick="walaClicked()">Wala</button>
+        </div>
+        <p id="response"></p>
+        <div id="laughtrack" style="display:none;"></div>
+    </div>
+    <script>
+        // Funny animated NYENYENYE background
+        function createNyenyeBg() {
+            const bg = document.getElementById('nyenye-bg');
+            bg.innerHTML = '';
+            const colors = [
+                '#ff69b4', '#ffd700', '#7ed957', '#ffaec9', '#d76d77', '#ffaf7b', '#ffecb3'
+            ];
+            const words = ['NYENYENYE', 'MEOW'];
+            for (let i = 0; i < 16; i++) {
+                const span = document.createElement('span');
+                // Randomly choose NYENYENYE or MEOW
+                span.textContent = words[Math.floor(Math.random() * words.length)];
+                span.style.position = 'absolute';
+                span.style.fontFamily = "'Comic Neue', 'Montserrat', Arial, sans-serif";
+                span.style.fontWeight = 'bold';
+                span.style.fontSize = (2.5 + Math.random() * 2.5) + 'em';
+                span.style.color = colors[Math.floor(Math.random() * colors.length)];
+                span.style.opacity = 0.18 + Math.random() * 0.22;
+                span.style.left = Math.random() * 85 + '%';
+                span.style.top = Math.random() * 85 + '%';
+                span.style.transform = `rotate(${Math.random() * 360}deg) scale(${1 + Math.random() * 0.5})`;
+                span.style.textShadow = `2px 2px 8px ${colors[Math.floor(Math.random() * colors.length)]}`;
+                span.style.animation = `nyenyeMove ${6 + Math.random() * 4}s linear infinite alternate`;
+                // Add wiggle and bounce on hover
+                span.onmouseover = () => {
+                    span.style.transition = 'transform 0.3s cubic-bezier(.68,-0.55,.27,1.55)';
+                    span.style.transform += ' scale(1.3) rotate(20deg)';
+                };
+                span.onmouseleave = () => {
+                    span.style.transition = 'transform 0.3s cubic-bezier(.68,-0.55,.27,1.55)';
+                    span.style.transform = span.style.transform.replace(' scale(1.3) rotate(20deg)', '');
+                };
+                bg.appendChild(span);
+            }
+        }
+
+        // Funny confetti generator
+        function launchConfetti() {
+            const confetti = document.getElementById('confetti');
+            confetti.innerHTML = '';
+            const emojis = ['😂','😹','🦄','🍕','💖','🎉','🥳','😜','🕺','🐾','🍔','🍟','🍦','🍉','🍭','🤡','👻','🧀','🦖','🦍'];
+            for(let i=0; i<30; i++) {
+                const span = document.createElement('span');
+                span.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+                span.style.left = Math.random()*100 + 'vw';
+                span.style.animationDelay = (Math.random()*2) + 's';
+                span.style.fontSize = (1.2 + Math.random()*1.8) + 'em';
+                span.style.filter = 'drop-shadow(0 0 6px #d76d77)';
+                confetti.appendChild(span);
+            }
+            setTimeout(()=>{ confetti.innerHTML=''; }, 3200);
+        }
+
+        // Angry emoji rain generator
+        function angryRain() {
+            const confetti = document.getElementById('confetti');
+            confetti.innerHTML = '';
+            for(let i=0; i<40; i++) {
+                const span = document.createElement('span');
+                span.textContent = ['😡','👿','💢'][Math.floor(Math.random()*3)];
+                span.style.left = Math.random()*100 + 'vw';
+                span.style.animationDelay = (Math.random()*1.5) + 's';
+                span.style.fontSize = (1.5 + Math.random()*1.5) + 'em';
+                span.style.filter = 'drop-shadow(0 0 8px #d76d77)';
+                confetti.appendChild(span);
+            }
+            setTimeout(()=>{ confetti.innerHTML=''; }, 2200);
+            playLaughtrack('angry');
+        }
+
+        // Heart and happy face rain generator
+        function heartHappyRain() {
+            const confetti = document.getElementById('confetti');
+            confetti.innerHTML = '';
+            const emojis = ['❤️','😊','😍','🥰','😘','😄','😻','💖','🤣','😆','😜'];
+            for(let i=0; i<40; i++) {
+                const span = document.createElement('span');
+                span.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+                span.style.left = Math.random()*100 + 'vw';
+                span.style.animationDelay = (Math.random()*1.5) + 's';
+                span.style.fontSize = (1.5 + Math.random()*1.5) + 'em';
+                span.style.filter = 'drop-shadow(0 0 8px #ffd700)';
+                confetti.appendChild(span);
+            }
+            setTimeout(()=>{ confetti.innerHTML=''; }, 2200);
+            playLaughtrack('happy');
+        }
+
+        // Play laughtrack or sound effects
+        function playLaughtrack(type) {
+            const laughtrack = document.getElementById('laughtrack');
+            laughtrack.innerHTML = '';
+            let src = '';
+            if(type === 'happy') {
+                src = 'https://cdn.pixabay.com/audio/2022/03/15/audio_115b7b2c7c.mp3'; // funny laugh
+            } else if(type === 'angry') {
+                src = 'https://cdn.pixabay.com/audio/2022/10/16/audio_12b3b2b1e7.mp3'; // monster sound
+            }
+            if(src) {
+                const audio = document.createElement('audio');
+                audio.src = src;
+                audio.autoplay = true;
+                laughtrack.appendChild(audio);
+            }
+        }
+
+        let shinClickCount = 0;
+        function shinClicked() {
+            shinClickCount++;
+            const btn = document.getElementById('shinBtn');
+            const emoji = document.getElementById('emoji');
+            btn.classList.remove('shin-funny-1', 'shin-funny-2', 'shin-funny-3');
+            emoji.style.display = "none";
+            btn.style.transform = '';
+            btn.style.position = 'relative';
+            btn.style.left = '0';
+            btn.style.top = '0';
+
+            if (shinClickCount === 1) {
+                document.getElementById('response').textContent = "Sure na jud ka?";
+                btn.classList.add('shin-funny-1');
+                emoji.textContent = "😂";
+                emoji.style.display = "inline";
+                setTimeout(() => emoji.style.display = "none", 1200);
+            } else if (shinClickCount === 2) {
+                document.getElementById('response').textContent = "Final na gyud?";
+                btn.classList.add('shin-funny-2');
+                emoji.textContent = "🤪";
+                emoji.style.display = "inline";
+                setTimeout(() => emoji.style.display = "none", 1200);
+            } else if (shinClickCount === 3) {
+                document.getElementById('response').textContent = "Tama! langga pud daw ka ni shin 💖";
+                btn.classList.add('shin-funny-3');
+                emoji.textContent = "🕺";
+                emoji.style.display = "inline";
+                heartHappyRain();
+                setTimeout(() => {
+                    emoji.style.display = "none";
+                    document.getElementById('nextBtn').style.display = 'inline-block';
+                }, 1500);
+            } else if (shinClickCount === 4) {
+                btn.disabled = true;
+                btn.classList.add('hide');
+            }
+        }
+        function yukiClicked() {
+            const btn = document.getElementById('yukiBtn');
+            btn.classList.add('spin');
+            document.getElementById('response').textContent = "Yuki? Basin naglibog ka! 🤔";
+            setTimeout(() => btn.classList.remove('spin'), 700);
+            playLaughtrack('happy');
+        }
+        function kuroClicked() {
+            const btn = document.getElementById('kuroBtn');
+            btn.classList.add('jump');
+            document.getElementById('response').textContent = "Kuro? Nice try pero di siya! 🐾";
+            setTimeout(() => btn.classList.remove('jump'), 500);
+            playLaughtrack('happy');
+        }
+        function chibiClicked() {
+            const btn = document.getElementById('chibiBtn');
+            btn.classList.add('shake');
+            document.getElementById('response').textContent = "Chibi? Cute nga badlungon pero mali!! 😹";
+            setTimeout(() => btn.classList.remove('shake'), 500);
+            playLaughtrack('happy');
+        }
+        let junkookClickCount = 0;
+        function junkookClicked() {
+            const btn = document.getElementById('junkookBtn');
+            btn.classList.add('spin');
+            junkookClickCount++;
+            if (junkookClickCount === 1) {
+                document.getElementById('response').textContent = "Junkook??!!";
+            } else if (junkookClickCount === 2) {
+                document.getElementById('response').textContent = "Goodluck sa inyo duha :)";
+            } else if (junkookClickCount === 3) {
+                document.getElementById('response').textContent = "K bye";
+            } else if (junkookClickCount === 4) {
+                const blackout = document.createElement('div');
+                blackout.style.position = 'fixed';
+                blackout.style.top = '0';
+                blackout.style.left = '0';
+                blackout.style.width = '100vw';
+                blackout.style.height = '100vh';
+                blackout.style.background = '#000';
+                blackout.style.zIndex = '9999';
+                blackout.style.transition = 'opacity 0.5s';
+                document.body.appendChild(blackout);
+                setTimeout(() => {
+                    blackout.style.opacity = '0';
+                    setTimeout(() => {
+                        document.body.removeChild(blackout);
+                    }, 500);
+                }, 5000);
+            }
+            setTimeout(() => btn.classList.remove('spin'), 700);
+            playLaughtrack('happy');
+        }
+
+        function showNextQuestion() {
+            document.getElementById('main-question').textContent = "Nag kaon naka?";
+            document.getElementById('choices').style.display = "none";
+            document.getElementById('next-question').style.display = "block";
+            document.getElementById('response').textContent = "";
+        }
+
+        let yeppClickCount = 0;
+        function yeppClicked() {
+            const btn = document.getElementById('yeppBtn');
+            btn.classList.add('yepp-party');
+            yeppClickCount++;
+            if (yeppClickCount === 1) {
+                document.getElementById('response').textContent = "Wehhh sure?";
+                playLaughtrack('happy');
+            } else if (yeppClickCount === 2) {
+                document.getElementById('response').textContent = "Wa ka nangilad?";
+                playLaughtrack('happy');
+            } else if (yeppClickCount === 3) {
+                document.getElementById('response').textContent = "Good job! ana gyd kaon dapat";
+                launchConfetti();
+                setTimeout(() => btn.classList.remove('yepp-party'), 1000);
+                setTimeout(showFlower, 1200);
+                btn.disabled = true;
+            }
+            setTimeout(() => btn.classList.remove('yepp-party'), 1000);
+        }
+
+        let walaClickCount = 0;
+        function walaClicked() {
+            const btn = document.getElementById('walaBtn');
+            btn.classList.add('move-wala');
+            walaClickCount++;
+            if (walaClickCount === 1) {
+                document.getElementById('response').textContent = "gahig ulo!😤";
+            } else if (walaClickCount === 2) {
+                document.getElementById('response').textContent = "mao ka";
+            } else if (walaClickCount === 3) {
+                document.getElementById('response').textContent = "Kaon na!! 😤";
+            } else {
+                document.getElementById('response').textContent = "Going nako dira😤😤";
+                angryRain();
+                btn.disabled = true;
+            }
+            setTimeout(() => btn.classList.remove('move-wala'), 700);
+        }
+
+        // Flower generator (SVG, petals rotate, with funny effect)
+        function showFlower() {
+            const card = document.getElementById('card');
+            card.innerHTML = `
+                <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;position:relative;">
+                    <h1 style="color:#d76d77;font-family:'Comic Neue', 'Montserrat', Arial,sans-serif;text-shadow:2px 2px 0 #ffe29f;">plawirs ohh kay nag kaon ka! 🌸</h1>
+                    <div style="width:220px;height:320px;display:flex;align-items:center;justify-content:center;">
+                        <svg width="220" height="320" viewBox="0 0 220 320" style="display:block;margin:auto;position:relative;">
+                            <g id="petals-group" style="transform-origin: 110px 120px;">
+                                <circle cx="110" cy="80" r="40" fill="#ffaec9"/>
+                                <circle cx="70" cy="120" r="40" fill="#ffaec9"/>
+                                <circle cx="150" cy="120" r="40" fill="#ffaec9"/>
+                                <circle cx="90" cy="170" r="40" fill="#ffaec9"/>
+                                <circle cx="130" cy="170" r="40" fill="#ffaec9"/>
+                            </g>
+                            <!-- Center -->
+                            <circle cx="110" cy="120" r="28" fill="#ffd700" stroke="#ffe29f" stroke-width="4"/>
+                            <!-- Stem -->
+                            <rect x="102" y="148" width="16" height="100" rx="8" fill="url(#stemGradient)"/>
+                            <defs>
+                                <linearGradient id="stemGradient" x1="110" y1="148" x2="110" y2="248" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#7ed957"/>
+                                    <stop offset="1" stop-color="#3e8e41"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Leaves -->
+                            <ellipse cx="85" cy="210" rx="28" ry="12" fill="#7ed957" transform="rotate(-30 85 210)"/>
+                            <ellipse cx="135" cy="230" rx="28" ry="12" fill="#7ed957" transform="rotate(30 135 230)"/>
+                        </svg>
+                    </div>
+                    <p style="font-size:1.3em;color:#d76d77;font-family:'Comic Neue', 'Montserrat', Arial,sans-serif;margin-top:30px;">Unta okay nana imong paminaw 🌷</p>
+                </div>
+            `;
+
+            // Animate the petals group rotation and bounce
+            setTimeout(() => {
+                const petalsGroup = document.getElementById('petals-group');
+                if (petalsGroup) {
+                    petalsGroup.style.transition = 'transform 2.5s cubic-bezier(.68,-0.55,.27,1.55)';
+                    petalsGroup.style.transform = 'rotate(360deg) scale(1.1)';
+                    setTimeout(() => {
+                        petalsGroup.style.transition = 'transform 0.5s cubic-bezier(.68,-0.55,.27,1.55)';
+                        petalsGroup.style.transform = 'rotate(0deg) scale(1)';
+                    }, 2500);
+                }
+            }, 100);
+
+            // Play a funny flower sound
+            playLaughtrack('happy');
+        }
+
+        // Funny NYENYENYE background generator
+        function createNyenyeBg() {
+            const bg = document.getElementById('nyenye-bg');
+            bg.innerHTML = '';
+            const colors = [
+                '#ff69b4', '#ffd700', '#7ed957', '#ffaec9', '#d76d77', '#ffaf7b', '#ffecb3'
+            ];
+            const words = ['NYENYENYE', 'MEOW'];
+            for (let i = 0; i < 16; i++) {
+                const span = document.createElement('span');
+                // Randomly choose NYENYENYE or MEOW
+                span.textContent = words[Math.floor(Math.random() * words.length)];
+                span.style.position = 'absolute';
+                span.style.fontFamily = "'Comic Neue', 'Montserrat', Arial, sans-serif";
+                span.style.fontWeight = 'bold';
+                span.style.fontSize = (2.5 + Math.random() * 2.5) + 'em';
+                span.style.color = colors[Math.floor(Math.random() * colors.length)];
+                span.style.opacity = 0.18 + Math.random() * 0.22;
+                span.style.left = Math.random() * 85 + '%';
+                span.style.top = Math.random() * 85 + '%';
+                span.style.transform = `rotate(${Math.random() * 360}deg) scale(${1 + Math.random() * 0.5})`;
+                span.style.textShadow = `2px 2px 8px ${colors[Math.floor(Math.random() * colors.length)]}`;
+                span.style.animation = `nyenyeMove ${6 + Math.random() * 4}s linear infinite alternate`;
+                // Add wiggle and bounce on hover
+                span.onmouseover = () => {
+                    span.style.transition = 'transform 0.3s cubic-bezier(.68,-0.55,.27,1.55)';
+                    span.style.transform += ' scale(1.3) rotate(20deg)';
+                };
+                span.onmouseleave = () => {
+                    span.style.transition = 'transform 0.3s cubic-bezier(.68,-0.55,.27,1.55)';
+                    span.style.transform = span.style.transform.replace(' scale(1.3) rotate(20deg)', '');
+                };
+                bg.appendChild(span);
+            }
+        }
+
+        // Add funny keyframes for movement
+        const style = document.createElement('style');
+        style.innerHTML += `
+        @keyframes nyenyeMove {
+            0% { transform: translateY(0) scale(1) rotate(0deg);}
+            25% { transform: translateY(-20px) scale(1.1) rotate(10deg);}
+            50% { transform: translateY(20px) scale(0.9) rotate(-10deg);}
+            75% { transform: translateY(-10px) scale(1.2) rotate(5deg);}
+            100% { transform: translateY(0) scale(1) rotate(0deg);}
+        }
+        `;
+        document.head.appendChild(style);
+
+        // Call on load
+        createNyenyeBg();
+    </script>
+</body>
+</html>
